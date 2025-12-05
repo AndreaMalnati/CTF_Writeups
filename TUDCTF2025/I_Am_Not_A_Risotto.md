@@ -98,7 +98,7 @@ window.close();
 </head>
 </html>
 ```
-To safely deobfuscate the code, I ran the script on [Try It Online](https://tio.run/#) (TIO), replacing the dangerous eval() function with console.log() to print the payload instead.
+To safely deobfuscate the code, I ran the script on [Try It Online](https://tio.run/#) (TIO), replacing the eval() function with console.log() to print the payload instead.
 
 ![Output First Deobfuscation](./images/output_firstDeob.png)
 
