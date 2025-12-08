@@ -9,7 +9,7 @@ Beste reizigers, door werkzaamheden rijden er minder pakketten tussen *uw comput
 ---
 ## Solve Walkthrough
 
-In addition to the Docker configuration files, we are provided with two interesting files. First, `entrypoint.sh` reveals that the flag is saved as a **TXT record** inside the `dnsmasq` instance.
+In addition to the Docker configuration files, we are provided with two interesting files. First, `entrypoint.sh` reveals that the flag is saved as a TXT record inside the dnsmasq instance.
 
 **entrypoint.sh**
 ```bash
@@ -134,7 +134,7 @@ After some research, I discovered that while domain names are typically split in
 
 This behavior is perfect for us because it allows us to bypass the filter check using the query `flag\.secret.tudc.tf`.
 
-When Python parses this specific query, it interprets `flag.secret` as a **single label** containing a literal dot, resulting in the parsed structure `['flag.secret', 'tudc', 'tf']`. Since the first label `flag.secret` does not match the expected subdomain, the filter is successfully bypassed.
+When Python parses this specific query, it interprets `flag.secret` as a single label containing a literal dot, resulting in the parsed structure `['flag.secret', 'tudc', 'tf']`. Since the first label `flag.secret` does not match the expected subdomain, the filter is successfully bypassed.
 
 Subsequently the script reconstructs the domain name string to pass it to the internal resolver using the following code:
 
