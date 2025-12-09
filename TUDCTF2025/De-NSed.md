@@ -130,7 +130,7 @@ This means that we have to send a TXT query in order to get the flag.
 
 ### The Solution: DNS Label Escaping
 
-After some research, I discovered that while domain names are typically split into labels by dots, the DNS protocol uses the backslash character (`\`) as an escape character. This means that the character immediately following it is treated as a literal part of the label, rather than a separator.
+After some research, I discovered in [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035) (Section 5.1), which defines the standard for the textual representation of domain names, that the backslash character (`\`) acts as an escape character. This means that the character immediately following it is treated as a literal part of the label, rather than a separator.
 
 This behavior is perfect for us because it allows us to bypass the filter check using the query `flag\.secret.tudc.tf`.
 
